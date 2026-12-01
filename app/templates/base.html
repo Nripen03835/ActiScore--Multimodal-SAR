@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ActiScore — Emotion &amp; Document Analysis{% endblock %}</title>
+
+    <!-- Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Modular Design System CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block extra_css %}{% endblock %}
+
+    <!-- CSRF Token for AJAX requests -->
+    <meta name="csrf-token" content="{{ csrf_token() if csrf_token else '' }}">
+</head>
+<body class="bg-[#09090B] text-zinc-100 min-h-screen flex flex-col font-sans antialiased selection:bg-lime-400 selection:text-zinc-950">
+    <!-- Top Navigation -->
+    <header class="bg-[#09090B]/90 backdrop-blur-md border-b border-zinc-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-14">
+                <!-- Left: Brand + Primary Nav -->
+                <div class="flex items-center space-x-8">
+                    <a href="{{ url_for('main.index') }}" class="flex items-center space-x-2.5 text-zinc-50 font-semibold tracking-tight">
+                        <span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-lime-400 text-zinc-950">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 12h3l3-7 4 14 3-7h5"/>
+                            </svg>
+                        </span>
+                        <span class="text-base font-semibold">ActiScore</span>
+                    </a>
+
+                    <nav class="hidden md:flex items-center space-x-1" aria-label="Main navigation">
+                        <a href="{{ url_for('main.index') }}"
+                           class="px-3 py-1.5 rounded-md text-sm font-medium {% if request.endpoint == 'main.index' %}text-zinc-50 bg-zinc-800/80{% else %}text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900{% endif %} transition-colors">
+                            Overview
+                        </a>
+
+                        {% if current_user.is_authenticated %}
+                        <a href="{{ url_for('main.dashboard') }}"
+                           class="px-3 py-1.5 rounded-md text-sm font-medium {% if request.endpoint == 'main.dashboard' %}text-zinc-50 bg-zinc-800/80{% else %}text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900{% endif %} transition-colors">
+                            Dashboard
+                        </a>
+
+                        <!-- Tools Dropdown -->
+                        <div class="relative" data-dropdown>
+                            <button type="button" data-dropdown-toggle aria-expanded="false"
+                                    class="px-3 py-1.5 rounded-md text-sm font-medium text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 inline-flex items-center gap-1.5 transition-colors">
+                                <span>Tools</span>
+                                <i class="fas fa-chevron-down text-[10px] text-zinc-500"></i>
+                            </button>
+                            <div data-dropdown-menu class="hidden absolute left-0 mt-1.5 w-72 bg-[#111114] rounded-xl border border-zinc-800 shadow-2xl py-2 z-50">
+                                <div class="px-3 py-1 text-[11px] font-mono uppercase tracking-wider text-zinc-500">Emotion &amp; Vision</div>
+                                <a href="{{ url_for('actiscore.multimodal_emotion') }}" class="flex items-center gap-2.5 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800/70 hover:text-lime-400 transition-colors">
+                                    <i class="fas fa-wave-square w-4 text-zinc-500"></i>
+                                    <span>Multimodal Emotion</span>
+                                </a>
+                                <a href="{{ url_for('actiscore.live_webcam') }}" class="flex items-center gap-2.5 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800/70 hover:text-lime-400 transition-colors">
+                                    <i class="fas fa-camera w-4 text-zinc-500"></i>
+                                    <span>Live Webcam Feed</span>
+                                </a>
+                                <a href="{{ url_for('intellilearn.attendance_monitoring') }}" class="flex items-center gap-2.5 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800/70 hover:text-lime-400 transition-colors">
+                                    <i class="fas fa-user-check w-4 text-zinc-500"></i>
+                                    <span>Attendance Monitoring</span>
+                                </a>
+                                <div class="my-1.5 border-t border-zinc-800"></div>
+                                <div class="px-3 py-1 text-[11px] font-mono uppercase tracking-wider text-zinc-500">Documents &amp; Research</div>
+                                <a href="{{ url_for('intellilearn.legal_summarizer') }}" class="flex items-center gap-2.5 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800/70 hover:text-lime-400 transition-colors">
+                                    <i class="fas fa-file-alt w-4 text-zinc-500"></i>
+                                    <span>Legal Summarizer</span>
+                                </a>
+                                <a href="{{ url_for('intellilearn.video_summarizer') }}" class="flex items-center gap-2.5 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800/70 hover:text-lime-400 transition-colors">
+                                    <i class="fas fa-film w-4 text-zinc-500"></i>
+                                    <span>Video Summarizer</span>
+                                </a>
+                                <a href="{{ url_for('intellilearn.research_recommender') }}" class="flex items-center gap-2.5 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800/70 hover:text-lime-400 transition-colors">
+                                    <i class="fas fa-book-open w-4 text-zinc-500"></i>
+                                    <span>Research Recommender</span>
+                                </a>
+                                <a href="{{ url_for('intellilearn.startup_predictor') }}" class="flex items-center gap-2.5 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800/70 hover:text-lime-400 transition-colors">
+                                    <i class="fas fa-chart-line w-4 text-zinc-500"></i>
+                                    <span>Startup Predictor</span>
+                                </a>
+                                <a href="{{ url_for('intellilearn.knowledge_graph') }}" class="flex items-center gap-2.5 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800/70 hover:text-lime-400 transition-colors">
+                                    <i class="fas fa-project-diagram w-4 text-zinc-500"></i>
+                                    <span>Knowledge Graph</span>
+                                </a>
+                                <a href="{{ url_for('intellilearn.chatbot') }}" class="flex items-center gap-2.5 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800/70 hover:text-lime-400 transition-colors">
+                                    <i class="fas fa-comment-alt w-4 text-zinc-500"></i>
+                                    <span>IntelliChat</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <a href="{{ url_for('main.projects') }}"
+                           class="px-3 py-1.5 rounded-md text-sm font-medium {% if request.endpoint == 'main.projects' %}text-zinc-50 bg-zinc-800/80{% else %}text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900{% endif %} transition-colors">
+                            Projects
+                        </a>
+                        <a href="{{ url_for('main.reports') }}"
+                           class="px-3 py-1.5 rounded-md text-sm font-medium {% if request.endpoint == 'main.reports' %}text-zinc-50 bg-zinc-800/80{% else %}text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900{% endif %} transition-colors">
+                            Reports
+                        </a>
+                        {% endif %}
+                    </nav>
+                </div>
+
+                <!-- Right: Account / Auth -->
+                <div class="flex items-center space-x-3">
+                    {% if current_user.is_authenticated %}
+                        {% if current_user.is_admin() %}
+                        <a href="{{ url_for('admin.dashboard') }}"
+                           class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-mono font-medium text-lime-400 bg-lime-400/10 border border-lime-400/30 hover:bg-lime-400/20 transition-colors">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Admin</span>
+                        </a>
+                        {% endif %}
+
+                        <div class="relative" data-dropdown>
+                            <button type="button" data-dropdown-toggle aria-expanded="false"
+                                    class="flex items-center gap-2 px-2 py-1 rounded-md hover:bg-zinc-900 transition-colors focus:outline-none">
+                                <span class="h-7 w-7 rounded-full bg-lime-400 text-zinc-950 text-xs font-bold flex items-center justify-center">
+                                    {{ current_user.name[0].upper() }}
+                                </span>
+                                <span class="hidden sm:inline text-sm font-medium text-zinc-200">{{ current_user.name }}</span>
+                                <i class="fas fa-chevron-down text-[10px] text-zinc-500"></i>
+                            </button>
+                            <div data-dropdown-menu class="hidden absolute right-0 mt-1.5 w-52 bg-[#111114] rounded-xl border border-zinc-800 shadow-2xl py-1.5 z-50">
+                                <div class="px-3 py-2 border-b border-zinc-800">
+                                    <div class="text-sm font-medium text-zinc-100 truncate">{{ current_user.name }}</div>
+                                    <div class="text-xs text-zinc-400 truncate">{{ current_user.email }}</div>
+                                </div>
+                                <a href="{{ url_for('main.profile') }}" class="flex items-center gap-2 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800/70">
+                                    <i class="fas fa-user w-4 text-zinc-500"></i>Profile
+                                </a>
+                                {% if current_user.is_admin() %}
+                                <a href="{{ url_for('admin.dashboard') }}" class="flex items-center gap-2 px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-800/70">
+                                    <i class="fas fa-sliders-h w-4 text-zinc-500"></i>Admin Console
+                                </a>
+                                {% endif %}
+                                <div class="my-1 border-t border-zinc-800"></div>
+                                <a href="{{ url_for('auth.logout') }}" class="flex items-center gap-2 px-3 py-2 text-sm text-red-400 hover:bg-red-500/10">
+                                    <i class="fas fa-sign-out-alt w-4"></i>Sign out
+                                </a>
+                            </div>
+                        </div>
+                    {% else %}
+                        <a href="{{ url_for('auth.login') }}" class="text-sm font-medium text-zinc-300 hover:text-zinc-50 px-3 py-1.5 rounded-md transition-colors">
+                            Sign in
+                        </a>
+                        <a href="{{ url_for('auth.register') }}" class="btn-accent px-3.5 py-1.5 rounded-md text-sm">
+                            Get started
+                        </a>
+                    {% endif %}
+
+                    <!-- Mobile menu button -->
+                    <button type="button" data-mobile-menu-toggle aria-label="Toggle navigation"
+                            class="md:hidden p-2 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div data-mobile-menu class="hidden md:hidden border-t border-zinc-800 py-3 space-y-1">
+                <a href="{{ url_for('main.index') }}" class="block px-3 py-2 rounded-md text-sm font-medium text-zinc-300 hover:bg-zinc-900">Overview</a>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('main.dashboard') }}" class="block px-3 py-2 rounded-md text-sm font-medium text-zinc-300 hover:bg-zinc-900">Dashboard</a>
+                <a href="{{ url_for('actiscore.multimodal_emotion') }}" class="block px-3 py-2 rounded-md text-sm font-medium text-zinc-300 hover:bg-zinc-900">Multimodal Emotion</a>
+                <a href="{{ url_for('intellilearn.legal_summarizer') }}" class="block px-3 py-2 rounded-md text-sm font-medium text-zinc-300 hover:bg-zinc-900">Legal Summarizer</a>
+                <a href="{{ url_for('intellilearn.video_summarizer') }}" class="block px-3 py-2 rounded-md text-sm font-medium text-zinc-300 hover:bg-zinc-900">Video Summarizer</a>
+                <a href="{{ url_for('intellilearn.chatbot') }}" class="block px-3 py-2 rounded-md text-sm font-medium text-zinc-300 hover:bg-zinc-900">IntelliChat</a>
+                <a href="{{ url_for('main.projects') }}" class="block px-3 py-2 rounded-md text-sm font-medium text-zinc-300 hover:bg-zinc-900">Projects</a>
+                <a href="{{ url_for('main.reports') }}" class="block px-3 py-2 rounded-md text-sm font-medium text-zinc-300 hover:bg-zinc-900">Reports</a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-4 space-y-2">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} px-4 py-3 rounded-lg border text-sm flex items-center gap-3 motion-reveal
+                        {% if category == 'error' %}bg-red-950/60 text-red-200 border-red-800/70
+                        {% elif category == 'success' %}bg-lime-950/60 text-lime-200 border-lime-800/70
+                        {% elif category == 'info' %}bg-sky-950/60 text-sky-200 border-sky-800/70
+                        {% else %}bg-zinc-900 text-zinc-200 border-zinc-800{% endif %}">
+                        {% if category == 'error' %}
+                            <i class="fas fa-exclamation-circle text-red-400"></i>
+                        {% elif category == 'success' %}
+                            <i class="fas fa-check-circle text-lime-400"></i>
+                        {% elif category == 'info' %}
+                            <i class="fas fa-info-circle text-sky-400"></i>
+                        {% else %}
+                            <i class="fas fa-bell text-zinc-400"></i>
+                        {% endif %}
+                        <span class="font-medium">{{ message }}</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#09090B] border-t border-zinc-800 mt-16">
+        <div class="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div>
+                    <div class="flex items-center space-x-2 text-zinc-100 font-semibold">
+                        <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-lime-400 text-zinc-950">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 12h3l3-7 4 14 3-7h5"/>
+                            </svg>
+                        </span>
+                        <span>ActiScore</span>
+                    </div>
+                    <p class="text-sm text-zinc-400 mt-1.5">
+                        Emotion analysis, document summaries, and learning tools in one place.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-6 text-sm text-zinc-400">
+                    <a href="{{ url_for('main.documentation') }}" class="hover:text-zinc-100 transition-colors">Documentation</a>
+                    <a href="{{ url_for('main.api_reference') }}" class="hover:text-zinc-100 transition-colors">API Reference</a>
+                    <a href="{{ url_for('main.faq') }}" class="hover:text-zinc-100 transition-colors">FAQ</a>
+                    <a href="{{ url_for('main.contact') }}" class="hover:text-zinc-100 transition-colors">Contact</a>
+                    <a href="{{ url_for('main.privacy') }}" class="hover:text-zinc-100 transition-colors">Privacy</a>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-zinc-900 flex flex-col sm:flex-row justify-between items-center text-xs text-zinc-500 gap-2">
+                <span>&copy; 2026 ActiScore. All rights reserved.</span>
+                <span class="font-mono text-zinc-600">v1.0.0</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('[data-dropdown]').forEach(function (dropdown) {
+                const toggle = dropdown.querySelector('[data-dropdown-toggle]');
+                const menu = dropdown.querySelector('[data-dropdown-menu]');
+                if (!toggle || !menu) return;
+
+                toggle.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const isOpen = !menu.classList.contains('hidden');
+                    document.querySelectorAll('[data-dropdown-menu]').forEach(m => m.classList.add('hidden'));
+                    document.querySelectorAll('[data-dropdown-toggle]').forEach(t => t.setAttribute('aria-expanded', 'false'));
+                    if (!isOpen) {
+                        menu.classList.remove('hidden');
+                        toggle.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+
+            document.addEventListener('click', function () {
+                document.querySelectorAll('[data-dropdown-menu]').forEach(m => m.classList.add('hidden'));
+                document.querySelectorAll('[data-dropdown-toggle]').forEach(t => t.setAttribute('aria-expanded', 'false'));
+            });
+        });
+
+        window.getCsrfToken = function () {
+            const meta = document.querySelector('meta[name="csrf-token"]');
+            return meta ? meta.getAttribute('content') : '';
+        };
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

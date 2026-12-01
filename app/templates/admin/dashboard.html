@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Console — ActiScore{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Admin Console</h1>
+            <p class="text-sm text-slate-500 mt-1">System overview, user management, and operational metrics.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-sm">
+            <a href="{{ url_for('admin.users') }}" class="px-3 py-1.5 rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">Users</a>
+            <a href="{{ url_for('admin.content') }}" class="px-3 py-1.5 rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">Content</a>
+            <a href="{{ url_for('admin.analytics') }}" class="px-3 py-1.5 rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">Analytics</a>
+            <a href="{{ url_for('admin.system_info') }}" class="px-3 py-1.5 rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">System Info</a>
+            <a href="{{ url_for('admin.settings') }}" class="px-3 py-1.5 rounded-md border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">Settings</a>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div class="bg-white border border-slate-200 rounded-lg p-5">
+            <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Total Users</div>
+            <div class="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">{{ total_users }}</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-lg p-5">
+            <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Total Videos</div>
+            <div class="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">{{ total_videos }}</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-lg p-5">
+            <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Total Summaries</div>
+            <div class="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">{{ total_summaries }}</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-lg p-5">
+            <div class="text-xs font-medium uppercase tracking-wider text-slate-500">Total Papers</div>
+            <div class="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">{{ total_papers }}</div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white border border-slate-200 rounded-lg p-6">
+            <h2 class="text-base font-semibold text-slate-900 mb-4">Video Processing Status</h2>
+            <div class="space-y-3 text-sm">
+                <div class="flex justify-between text-slate-600"><span>Pending</span><span class="font-medium text-slate-900 tabular-nums">{{ processing_stats.pending }}</span></div>
+                <div class="flex justify-between text-slate-600"><span>Processing</span><span class="font-medium text-slate-900 tabular-nums">{{ processing_stats.processing }}</span></div>
+                <div class="flex justify-between text-slate-600"><span>Completed</span><span class="font-medium text-emerald-600 tabular-nums">{{ processing_stats.completed }}</span></div>
+                <div class="flex justify-between text-slate-600"><span>Failed</span><span class="font-medium text-red-600 tabular-nums">{{ processing_stats.failed }}</span></div>
+            </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-lg p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-base font-semibold text-slate-900">Recent Users</h2>
+                <a href="{{ url_for('admin.users') }}" class="text-xs font-medium text-blue-600 hover:underline">View all</a>
+            </div>
+            <div class="divide-y divide-slate-100">
+                {% for u in recent_users %}
+                <a href="{{ url_for('admin.user_detail', user_id=u.id) }}" class="py-2.5 flex justify-between items-center hover:bg-slate-50 -mx-2 px-2 rounded">
+                    <div>
+                        <div class="text-sm font-medium text-slate-900">{{ u.name }}</div>
+                        <div class="text-xs text-slate-500">{{ u.email }}</div>
+                    </div>
+                    <div class="text-xs text-slate-400 tabular-nums">{{ u.created_at.strftime('%Y-%m-%d') }}</div>
+                </a>
+                {% else %}
+                <div class="py-3 text-sm text-slate-500">No users found.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

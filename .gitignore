@@ -1,0 +1,26 @@
+# Environment & secrets
+.env
+.env.*
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Local databases & uploads
+instance/*.db
+*.db
+*.sqlite3
+uploads/*
+!uploads/.gitkeep
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db

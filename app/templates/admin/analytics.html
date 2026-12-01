@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics — Admin — ActiScore{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <h1 class="text-2xl font-bold text-slate-900 mb-6">Platform Analytics (Last {{ days }} Days)</h1>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="bg-white border border-slate-200 rounded-lg p-5">
+            <div class="text-xs uppercase tracking-wider text-slate-500">Total Videos</div>
+            <div class="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">{{ processing_stats.total }}</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-lg p-5">
+            <div class="text-xs uppercase tracking-wider text-slate-500">Completed</div>
+            <div class="text-2xl font-semibold text-emerald-600 mt-1 tabular-nums">{{ processing_stats.completed }}</div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-lg p-5">
+            <div class="text-xs uppercase tracking-wider text-slate-500">Success Rate</div>
+            <div class="text-2xl font-semibold text-slate-900 mt-1 tabular-nums">{{ '%.1f'|format(processing_stats.success_rate) }}%</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

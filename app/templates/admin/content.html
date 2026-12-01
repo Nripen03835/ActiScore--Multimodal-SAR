@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Content — Admin — ActiScore{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-bold text-slate-900">Content Management</h1>
+        <div class="flex gap-2 text-sm">
+            <a href="{{ url_for('admin.content', type='videos') }}" class="px-3 py-1.5 rounded-md border {% if content_type == 'videos' %}bg-slate-900 text-white border-slate-900{% else %}bg-white text-slate-700 border-slate-200{% endif %}">Videos</a>
+            <a href="{{ url_for('admin.content', type='summaries') }}" class="px-3 py-1.5 rounded-md border {% if content_type == 'summaries' %}bg-slate-900 text-white border-slate-900{% else %}bg-white text-slate-700 border-slate-200{% endif %}">Summaries</a>
+            <a href="{{ url_for('admin.content', type='papers') }}" class="px-3 py-1.5 rounded-md border {% if content_type == 'papers' %}bg-slate-900 text-white border-slate-900{% else %}bg-white text-slate-700 border-slate-200{% endif %}">Papers</a>
+        </div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
+        {% for item in content_items.items %}
+        <div class="p-4 flex justify-between items-center text-sm">
+            <div>
+                <div class="font-medium text-slate-900">
+                    {{ item.original_filename or item.title or item.type or ('Item #' ~ item.id) }}
+                </div>
+                <div class="text-xs text-slate-500">User ID: {{ item.user_id }}</div>
+            </div>
+            <div class="text-xs text-slate-400 tabular-nums">{{ item.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+        </div>
+        {% else %}
+        <div class="p-6 text-center text-sm text-slate-500">No {{ content_type }} found.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

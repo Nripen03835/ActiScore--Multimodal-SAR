@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}ActiScore — Emotion &amp; Document Analysis{% endblock %}
+
+{% block content %}
+<!-- Plain-Language Hero Section -->
+<section class="relative bg-[#09090B] border-b border-zinc-800 overflow-hidden">
+    <div class="absolute inset-0 bg-grid-dark opacity-70 pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+        <div class="max-w-3xl motion-reveal">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-lime-400 text-xs font-mono mb-6">
+                <span class="w-1.5 h-1.5 rounded-full bg-lime-400"></span>
+                <span>Video, Audio &amp; Text Analysis</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl font-bold text-zinc-50 tracking-tight leading-[1.1] mb-5">
+                Read emotions from video and summarize long documents in minutes.
+            </h1>
+
+            <p class="text-lg text-zinc-400 leading-relaxed mb-8 max-w-2xl">
+                Upload a video to track facial expressions and voice tone, or paste a contract, lecture, or research query to get clear answers you can save and export.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3">
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('main.dashboard') }}"
+                   class="btn-accent group inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm">
+                    <span>Open Dashboard</span>
+                    <i class="fas fa-arrow-right text-xs motion-arrow"></i>
+                </a>
+                {% else %}
+                <a href="{{ url_for('auth.register') }}"
+                   class="btn-accent group inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm">
+                    <span>Create free account</span>
+                    <i class="fas fa-arrow-right text-xs motion-arrow"></i>
+                </a>
+                <a href="{{ url_for('auth.login') }}"
+                   class="btn-ghost inline-flex items-center gap-2 px-5 py-2.5 rounded-md text-sm font-medium">
+                    <span>Sign in</span>
+                </a>
+                {% endif %}
+                <a href="{{ url_for('main.documentation') }}"
+                   class="inline-flex items-center gap-2 text-zinc-400 hover:text-zinc-100 px-3 py-2.5 text-sm font-medium transition-colors">
+                    <span>Read the docs</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Bento Grid: Platform Modules -->
+<section id="features" class="py-16 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-zinc-50 tracking-tight">
+                    Everything in one workspace
+                </h2>
+                <p class="text-sm text-zinc-400 mt-1.5">
+                    Eight focused tools—each saves results directly to your account history.
+                </p>
+            </div>
+            <span class="text-xs font-mono text-zinc-500">08 MODULES READY</span>
+        </div>
+
+        <div class="bento-grid">
+            <!-- Wide Featured Cell (4 cols) -->
+            <div class="bento-card bento-card--accent md:col-span-4 flex flex-col justify-between motion-reveal motion-delay-1">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-lime-400/10 border border-lime-400/30 text-lime-400 text-xs font-mono">
+                            <i class="fas fa-wave-square"></i>
+                            <span>FER + SER FUSION</span>
+                        </span>
+                        <span class="text-xs font-mono text-zinc-500">CORE ENGINE</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-zinc-50 mb-2">Multimodal Emotion Analysis</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed max-w-xl">
+                        Upload any video to inspect frame-by-frame facial expressions alongside speech emotion scores, combined into one timeline you can export as CSV.
+                    </p>
+                </div>
+                <div class="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-zinc-800">
+                    <div>
+                        <div class="text-xs text-zinc-500">Face Model</div>
+                        <div class="text-sm font-mono text-zinc-100 mt-0.5">7 emotions</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-zinc-500">Speech Model</div>
+                        <div class="text-sm font-mono text-zinc-100 mt-0.5">8 tones</div>
+                    </div>
+                    <div>
+                        <div class="text-xs text-zinc-500">Output</div>
+                        <div class="text-sm font-mono text-lime-400 mt-0.5">Timeline + CSV</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tall Cell (2 cols) -->
+            <div class="bento-card md:col-span-2 flex flex-col justify-between motion-reveal motion-delay-2">
+                <div>
+                    <div class="w-9 h-9 rounded-lg bg-zinc-800 text-lime-400 flex items-center justify-center mb-4">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <h3 class="text-base font-semibold text-zinc-50 mb-2">Live Camera &amp; Attendance</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Run local webcam previews and log session attendance with engagement scores in real time.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-zinc-800 flex items-center justify-between text-xs font-mono text-zinc-400">
+                    <span>Webcam · Logs</span>
+                    <span class="text-lime-400">Live</span>
+                </div>
+            </div>
+
+            <!-- Standard Cell (2 cols) -->
+            <div class="bento-card md:col-span-2 motion-reveal motion-delay-2">
+                <div class="w-9 h-9 rounded-lg bg-zinc-800 text-zinc-100 flex items-center justify-center mb-4">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3 class="text-base font-semibold text-zinc-50 mb-2">Legal Document Summarizer</h3>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Paste legal text or upload a file to get a plain-English summary and key clauses.
+                </p>
+            </div>
+
+            <!-- Standard Cell (2 cols) -->
+            <div class="bento-card md:col-span-2 motion-reveal motion-delay-3">
+                <div class="w-9 h-9 rounded-lg bg-zinc-800 text-zinc-100 flex items-center justify-center mb-4">
+                    <i class="fas fa-film"></i>
+                </div>
+                <h3 class="text-base font-semibold text-zinc-50 mb-2">Video Summarizer</h3>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Turn long lectures or talks into chapter segments, key takeaways, and searchable transcripts.
+                </p>
+            </div>
+
+            <!-- Standard Cell (2 cols) -->
+            <div class="bento-card md:col-span-2 motion-reveal motion-delay-3">
+                <div class="w-9 h-9 rounded-lg bg-zinc-800 text-zinc-100 flex items-center justify-center mb-4">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3 class="text-base font-semibold text-zinc-50 mb-2">Research Recommender</h3>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Search by topic and keywords to find relevant academic papers with relevance scores.
+                </p>
+            </div>
+
+            <!-- Wide Bottom Cell (3 cols) -->
+            <div class="bento-card md:col-span-3 motion-reveal motion-delay-4">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-9 h-9 rounded-lg bg-zinc-800 text-zinc-100 flex items-center justify-center">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <span class="text-xs font-mono text-zinc-500">GRAPH</span>
+                </div>
+                <h3 class="text-base font-semibold text-zinc-50 mb-1.5">Knowledge Graph Explorer</h3>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Enter any topic to map core concepts, dependencies, and evaluation links visually.
+                </p>
+            </div>
+
+            <!-- Wide Bottom Cell (3 cols) -->
+            <div class="bento-card md:col-span-3 motion-reveal motion-delay-4">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-9 h-9 rounded-lg bg-zinc-800 text-zinc-100 flex items-center justify-center">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <span class="text-xs font-mono text-zinc-500">SCORING + CHAT</span>
+                </div>
+                <h3 class="text-base font-semibold text-zinc-50 mb-1.5">Startup Predictor &amp; IntelliChat</h3>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Score venture risk from team and funding inputs, or ask questions in context-aware chat.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

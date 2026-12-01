@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}System Info — Admin — ActiScore{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <h1 class="text-2xl font-bold text-slate-900 mb-6">System Information</h1>
+    <div class="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100 text-sm">
+        <div class="p-4 flex justify-between"><span class="text-slate-500">Platform</span><span class="font-mono text-slate-900">{{ system_info.platform }}</span></div>
+        <div class="p-4 flex justify-between"><span class="text-slate-500">Python Version</span><span class="font-mono text-slate-900">{{ system_info.python_version }}</span></div>
+        <div class="p-4 flex justify-between"><span class="text-slate-500">CPU Cores</span><span class="font-mono text-slate-900">{{ system_info.cpu_count }}</span></div>
+        <div class="p-4 flex justify-between"><span class="text-slate-500">Database Tables</span><span class="font-mono text-slate-900">{{ system_info.database.total_tables }}</span></div>
+        <div class="p-4 flex justify-between"><span class="text-slate-500">Database Engine</span><span class="font-mono text-slate-900">{{ system_info.database.db_size }}</span></div>
+    </div>
+</div>
+{% endblock %}

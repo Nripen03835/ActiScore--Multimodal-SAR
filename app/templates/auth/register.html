@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Create account — ActiScore{% endblock %}
+
+{% block content %}
+<div class="min-h-[calc(100vh-10rem)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="w-full max-w-sm bg-[#111114] border border-zinc-800 rounded-xl p-7 motion-reveal">
+        <div class="mb-6">
+            <h1 class="text-xl font-semibold text-zinc-50 tracking-tight">Create your account</h1>
+            <p class="text-sm text-zinc-400 mt-1">
+                Already have an account?
+                <a href="{{ url_for('auth.login') }}" class="text-lime-400 hover:text-lime-300 font-medium">Sign in</a>
+            </p>
+        </div>
+
+        <form class="space-y-4" method="POST" action="{{ url_for('auth.register') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() if csrf_token else '' }}">
+
+            <div>
+                <label for="name" class="block text-sm font-medium text-zinc-300 mb-1">Full name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required minlength="2"
+                       class="block w-full px-3 py-2 text-sm bg-zinc-950 border border-zinc-800 rounded-md text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-lime-400 focus:border-lime-400"
+                       placeholder="Jane Doe">
+            </div>
+
+            <div>
+                <label for="email" class="block text-sm font-medium text-zinc-300 mb-1">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" required
+                       class="block w-full px-3 py-2 text-sm bg-zinc-950 border border-zinc-800 rounded-md text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-lime-400 focus:border-lime-400"
+                       placeholder="you@example.com">
+            </div>
+
+            <div>
+                <label for="password" class="block text-sm font-medium text-zinc-300 mb-1">Password</label>
+                <input id="password" name="password" type="password" autocomplete="new-password" required minlength="8"
+                       class="block w-full px-3 py-2 text-sm bg-zinc-950 border border-zinc-800 rounded-md text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-lime-400 focus:border-lime-400"
+                       placeholder="At least 8 characters">
+            </div>
+
+            <div>
+                <label for="password_confirm" class="block text-sm font-medium text-zinc-300 mb-1">Confirm password</label>
+                <input id="password_confirm" name="password_confirm" type="password" autocomplete="new-password" required minlength="8"
+                       class="block w-full px-3 py-2 text-sm bg-zinc-950 border border-zinc-800 rounded-md text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-lime-400 focus:border-lime-400"
+                       placeholder="Re-enter password">
+            </div>
+
+            <button type="submit"
+                    class="btn-accent w-full py-2 px-4 rounded-md text-sm">
+                Create account
+            </button>
+        </form>
+
+        <p class="mt-5 text-xs text-zinc-500 text-center">
+            By continuing, you agree to our
+            <a href="{{ url_for('main.privacy') }}" class="text-zinc-300 hover:underline">Privacy Policy</a>.
+        </p>
+    </div>
+</div>
+{% endblock %}

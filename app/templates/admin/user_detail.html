@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}{{ user.name }} — Admin — ActiScore{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="mb-6 flex items-center justify-between">
+        <div>
+            <a href="{{ url_for('admin.users') }}" class="text-xs text-slate-500 hover:text-slate-800">&larr; Back to Users</a>
+            <h1 class="text-2xl font-bold text-slate-900 mt-1">{{ user.name }}</h1>
+            <p class="text-sm text-slate-500">{{ user.email }} · Role: <span class="font-medium text-slate-700">{{ user.role }}</span></p>
+        </div>
+        {% if user.id != current_user.id %}
+        <div class="flex gap-2">
+            <button onclick="toggleStatus({{ user.id }})" class="px-3 py-1.5 text-sm font-medium border border-slate-300 rounded-md hover:bg-slate-50">
+                {{ 'Deactivate' if user.is_active else 'Activate' }}
+            </button>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 mb-8">
+        {% for k, v in user_stats.items() %}
+        <div class="bg-white border border-slate-200 rounded-lg p-4">
+            <div class="text-xs uppercase tracking-wider text-slate-500">{{ k }}</div>
+            <div class="text-xl font-semibold text-slate-900 mt-1 tabular-nums">{{ v }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+async function toggleStatus(userId) {
+    const res = await fetch(`/admin/users/${userId}/toggle-status`, {
+        method: 'POST',
+        headers: { 'X-CSRFToken': window.getCsrfToken() }
+    });
+    if (res.ok) location.reload();
+}
+</script>
+{% endblock %}

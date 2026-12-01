@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Settings — Admin — ActiScore{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <h1 class="text-2xl font-bold text-slate-900 mb-6">Application Settings</h1>
+    <div class="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100 text-sm">
+        <div class="p-4 flex justify-between"><span class="text-slate-500">Secret Key Configured</span><span class="font-mono text-slate-900">{{ config_info.secret_key_set }}</span></div>
+        <div class="p-4 flex justify-between"><span class="text-slate-500">Upload Folder</span><span class="font-mono text-slate-900">{{ config_info.upload_folder }}</span></div>
+        <div class="p-4 flex justify-between"><span class="text-slate-500">Allowed Video Types</span><span class="font-mono text-slate-900">{{ config_info.allowed_video_types | join(', ') }}</span></div>
+        <div class="p-4 flex justify-between"><span class="text-slate-500">Allowed Document Types</span><span class="font-mono text-slate-900">{{ config_info.allowed_document_types | join(', ') }}</span></div>
+    </div>
+</div>
+{% endblock %}
